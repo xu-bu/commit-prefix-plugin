@@ -1,0 +1,71 @@
+{
+  "name": "commit-prefix-from-branch",
+  "displayName": "Commit Prefix from Branch",
+  "description": "Adds a button to Source Control to prepend ticket ID (e.g. PROJ-123) from current branch to commit message",
+  "version": "1.0.0",
+  "publisher": "Carroll",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xu-bu/commit-prefix-plugin"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commitPrefix.insertPrefix",
+        "title": "Insert Branch Ticket Prefix",
+        "icon": "$(tag)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "commitPrefix.insertPrefix",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Commit Prefix from Branch",
+      "properties": {
+        "commitPrefix.pattern": {
+          "type": "string",
+          "default": "[A-Z0-9]+-[0-9]+",
+          "description": "Regex pattern to extract ticket ID from branch name"
+        },
+        "commitPrefix.format": {
+          "type": "string",
+          "default": "{ticket}: ",
+          "description": "Format of the prefix. Use {ticket} as placeholder for the matched ticket ID."
+        },
+        "commitPrefix.autoInsert": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically insert prefix when opening a new commit message input"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  }
+}
